@@ -1,0 +1,818 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amssymb, amsmath}
+\allowdisplaybreaks
+\usepackage[all]{xy}
+\usepackage[inline]{enumitem}
+\usepackage{hyphenat}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\usepackage{mathtools}
+\usepackage{tikz-cd}
+\usepackage[labelformat=empty]{caption}
+%\usepackage{extpfeil}
+\usepackage{cleveref} %%%
+
+
+\newcommand{\kay}[1]{\begin{color}{blue}{#1}\end{color}}
+
+
+
+%\usepackage{a4wide}
+\usepackage[ left=3cm, right=3cm, top = 2.8cm, bottom = 2.8cm ]{geometry}
+
+
+
+\newcommand{\eq}[2]{\begin{equation}\label{#1}#2 \end{equation}}
+\newcommand{\ml}[2]{\begin{multline}\label{#1}#2 \end{multline}}
+\newcommand{\mlnl}[1]{\begin{multline*}#1 \end{multline*}}
+\newcommand{\ga}[2]{\begin{gather}\label{#1}#2 \end{gather}}
+
+
+\newcommand{\xr}[1] {\xrightarrow{#1}}
+\newcommand{\xl}[1] {\xleftarrow{#1}}
+\newcommand{\ra}{\rightarrow} 
+\newcommand{\lra}{\longrightarrow}
+\newcommand{\inj}{\hookrightarrow}
+\newcommand{\surj}{\twoheadrightarrow}
+
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}}
+\renewcommand{\H}{\mathbb{H}}
+\renewcommand{\L}{\mathbb{L}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+\newcommand{\sA}{\mathfrak{A}}
+\newcommand{\sB}{\mathfrak{B}}
+\newcommand{\sE}{\mathfrak{E}}
+\newcommand{\sF}{\mathfrak{F}}
+\newcommand{\sG}{\mathfrak{G}}
+\newcommand{\sH}{\mathfrak{H}}
+\newcommand{\sK}{\mathfrak{K}}
+\newcommand{\sO}{\mathfrak{O}}
+\newcommand{\sU}{\mathfrak{U}}
+\newcommand{\sV}{\mathfrak{V}}
+\newcommand{\sW}{\mathfrak{W}}
+\newcommand{\sX}{\mathfrak{X}}
+\newcommand{\sY}{\mathfrak{Y}}
+\newcommand{\sZ}{\mathfrak{Z}}
+\newcommand{\sC}{\mathfrak{C}}
+\newcommand{\sD}{\mathfrak{D}}
+\newcommand{\sL}{\mathfrak{L}}
+\newcommand{\sM}{\mathfrak{M}}
+\newcommand{\sP}{\mathfrak{P}}
+\newcommand{\sQ}{\mathfrak{Q}}
+\newcommand{\sR}{\mathfrak{R}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+
+\newcommand{\ssm}{\mathfrak{m}}
+
+
+\newcommand{\tF}{\widetilde{F}}
+\newcommand{\tG}{\widetilde{G}}
+\newcommand{\tH}{\widetilde{H}}
+
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fr}{\mathfrak{r}}
+
+
+\newcommand{\wR}{\operatorname{R}}
+\newcommand{\wV}{\operatorname{V}}
+\newcommand{\wF}{\operatorname{F}}
+\newcommand{\bR}{\bar{R}}
+\newcommand{\bV}{\bar{V}}
+\newcommand{\bF}{\bar{F}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\gp}{{\mathrm{gp}}}
+\newcommand{\pr}{{\mathrm{pr}}}
+\newcommand{\rmv}{\mathrm{v}}
+\newcommand{\Set}{{\operatorname{\mathbf{Set}}}}
+\newcommand{\Sets}{\operatorname{\mathbf{Sets}}}
+\newcommand{\Ab}{\operatorname{\mathbf{Ab}}}
+\newcommand{\Sch}{\operatorname{\mathbf{Sch}}}
+\newcommand{\cyc}{{\mathrm{cyc}}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Cok}{\operatorname{Cok}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Coim}{\operatorname{Coim}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Sym}{{\operatorname{Sym}}}
+\newcommand{\Tot}{{\operatorname{Tot}}}
+\newcommand{\uHom}{\operatorname{\underline{Hom}}}
+\newcommand{\uExt}{\operatorname{\underline{Ext}}}
+\newcommand{\RHom}{\operatorname{R\underline{Hom}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\charf}{{\operatorname{char}}}
+\newcommand{\gm}{{\operatorname{gm}}}
+\newcommand{\rat}{{\operatorname{rat}}}
+\newcommand{\eff}{{\operatorname{eff}}}
+\newcommand{\fin}{{\operatorname{fin}}}
+\newcommand{\op}{{\operatorname{op}}}
+\newcommand{\cont}{{\operatorname{cont}}}
+\newcommand{\li}{{\operatorname{li}}}
+\newcommand{\codim}{{\operatorname{codim}}}
+\newcommand{\ch}{{\operatorname{ch}}}
+\newcommand{\CH}{{\operatorname{CH}}}
+\newcommand{\pro}{{\operatorname{pro}}}
+\newcommand{\xra}{\xrightarrow}
+\renewcommand{\lim}{\operatornamewithlimits{\varprojlim}}
+\newcommand{\colim}{\operatornamewithlimits{\varinjlim}}
+\newcommand{\hocolim}{\operatorname{hocolim}}
+\newcommand{\ol}{\overline}
+\newcommand{\holim}{\operatorname{holim}}
+
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{{\operatorname{tr}}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Div}{\operatorname{Div}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\bRes}{\operatorname{\overline{Res}}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\red}{{\operatorname{red}}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Bl}{{\mathbf{Bl}}}
+\newcommand{\Lin}{\operatorname{Lin}}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\AS}{\mathrm{AS}} %%%
+\newcommand{\Ztr}{\mathbb{Z}_{\rm tr}}
+\newcommand{\hra}{\hookrightarrow}
+\renewcommand{\hat}{\widehat}
+\newcommand{\Cousin}{\mathrm{Cousin}} %%%
+
+\newcommand{\dR}{\operatorname{dR}}
+\newcommand{\Zar}{{\operatorname{Zar}}}
+\newcommand{\Nis}{{\operatorname{Nis}}}
+\newcommand{\et}{{\operatorname{\acute{e}t}}}
+\newcommand{\FRP}{\operatorname{FRP}}
+\newcommand{\mot}{\operatorname{mot}}
+\newcommand{\crys}{\operatorname{crys}}
+\newcommand{\Syn}{\operatorname{Syn}}
+\newcommand{\fillog}{\operatorname{fil}^{\rm log}}
+\newcommand{\fil}{{\operatorname{fil}}}
+\newcommand{\Fil}{{\operatorname{Fil}}}
+\newcommand{\filF}{{\operatorname{fil}^{F}}}
+\newcommand{\gr}{{\operatorname{gr}}}
+\newcommand{\e}{{\epsilon}}
+\renewcommand{\phi}{{\varphi}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\renewcommand{\o}{{\operatorname{o}}}
+\newcommand{\ul}{\underline}
+\renewcommand{\tilde}{\widetilde}
+\newcommand{\pd}{\partial}
+\renewcommand{\bar}{\overline}
+
+\newcommand{\Sm}{\operatorname{\mathbf{Sm}}}
+\newcommand{\Cor}{\operatorname{\mathbf{Cor}}}
+\newcommand{\PST}{{\operatorname{\mathbf{PST}}}}
+\newcommand{\PS}{{\operatorname{\mathbf{PS}}}}
+\newcommand{\NST}{\operatorname{\mathbf{NST}}}
+\newcommand{\DM}{\operatorname{\mathbf{DM}}}
+
+\newcommand{\MSm}{\operatorname{\mathbf{MSm}}}
+\newcommand{\uMSm}{\operatorname{\mathbf{{\underline{M}}Sm}}}
+\newcommand{\ulMSm}{\operatorname{\mathbf{{\underline{M}}Sm}}}
+\newcommand{\MCor}{\operatorname{\mathbf{MCor}}}
+\newcommand{\uMCor}{\operatorname{\mathbf{{\underline{M}}Cor}}}
+\newcommand{\ulMCor}{\operatorname{\mathbf{{\underline{M}}Cor}}}
+\newcommand{\bcube}{{\ol{\square}}}
+\newcommand{\cube}{\square}
+\newcommand{\uomega}{{\ul{\omega}}}
+\newcommand{\ulomega}{{\ul{\omega}}}
+\newcommand{\Pro}{\operatorname{\mathbf{Pro}}}
+
+\newcommand{\MPS}{\operatorname{\mathbf{MPS}}}
+\newcommand{\MPST}{\operatorname{\mathbf{MPST}}}
+\newcommand{\uMPST}{\operatorname{\mathbf{{\underline{M}}PST}}}
+\newcommand{\ulMPST}{\operatorname{\mathbf{{\underline{M}}PST}}}
+\newcommand{\CI}{{\operatorname{\mathbf{CI}}}}
+\newcommand{\uCI}{{\operatorname{\mathbf{{\underline{M}}I}}}}
+\newcommand{\Rec}{{\operatorname{\mathbf{Rec}}}}
+\newcommand{\rec}{{\operatorname{\mathbf{rec}}}}
+\newcommand{\RSC}{{\operatorname{\mathbf{RSC}}}}
+\newcommand{\HI}{{\operatorname{\mathbf{HI}}}}
+\newcommand{\idrw}{{\text{inv-dRW}}}
+\newcommand{\ddrw}{{\text{dir-dRW}}}
+
+\newcommand{\MNST}{\operatorname{\mathbf{MNST}}}
+\newcommand{\uMNST}{\operatorname{\mathbf{{\underline{M}}NST}}}
+\newcommand{\ulMNST}{\operatorname{\mathbf{{\underline{M}}NST}}}
+\newcommand{\CItNis}{{\CI^\tau_\Nis}}
+\newcommand{\RSCNis}{{\RSC_\Nis}}
+\newcommand{\RecNis}{{\Rec_\Nis}}
+
+\newcommand{\MDM}{\operatorname{\mathbf{MDM}}}
+\newcommand{\ulMDM}{\operatorname{\mathbf{\underline{M}DM}}}
+\newcommand{\uMDM}{\operatorname{\mathbf{\underline{M}DM}}}
+
+
+
+
+\newcommand{\bu}[1]{{\overset{#1}{\bullet}}}
+
+
+
+
+
+\theoremstyle{plain}
+\newtheorem{introthm}{Theorem}
+\newtheorem{introcor}{Corollary}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{Sublemma}[prop]{Sublemma}
+\newtheorem{cor}[prop]{Corollary}
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem{claim}{Claim}[prop]
+\newtheorem{Observation}{Observation}[prop]
+
+
+\theoremstyle{definition}
+\newtheorem{defn}[prop]{Definition}
+\newtheorem{notation}[prop]{Notation}
+\newtheorem{example}[prop]{Example}
+\newtheorem{problem}[prop]{Problem}
+\newtheorem{para}[prop]{}
+
+% \theoremstyle{remark}
+\newtheorem{remark}[prop]{Remark}
+\newtheorem{conv}[prop]{Convention}
+
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+
+
+%\numberwithin{equation}{section}
+\numberwithin{equation}{prop}
+
+
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\renewcommand{\UrlBreaks}{\do\.\do\_}
+\renewcommand{\UrlBigBreaks}{}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z}\makeatother
+\theoremstyle{definition}
+\newtheorem{constr}[prop]{Construction}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\crefname{introthm}{Theorem}{Theorems}
+\crefname{constr}{Construction}{Constructions}
+\crefname{conv}{Convention}{Conventions}
+
+\title{A Lean formalization of the relative de Rham--Witt complex of Langer and Zink}
+\author{Fei Ren}
+\date{\today}
+
+\makeatletter
+\renewcommand{\l@subsection}{\@tocline{2}{0pt}{2.5pc}{5pc}{}}
+\makeatother
+
+\begin{document}
+\emergencystretch=3em
+
+\begin{abstract}
+We present a Lean~4 formalization of the construction of the relative de Rham--Witt complex $W_\bullet\Omega^\bullet_{S/R}$ of Langer and Zink, for a ring map $R\to S$ in which every integer prime to $p$ is invertible.
+We prove that $W_\bullet\Omega^\bullet_{S/R}$ is an initial object in the category of $F$-$V$-procomplexes over $S/R$ that are relative over $W_\bullet(R)$ and strictly graded commutative.
+The proof uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $p$ be a prime.
+Let $R\to S$ be a map of commutative rings.
+Langer and Zink construct the relative de Rham--Witt complex $W_\bullet\Omega^\bullet_{S/R}$ as a projective system of differential graded algebras over the truncated Witt rings $W_n(S)$ \cite[\S1.3]{LZ04}.
+They show that it is initial among $F$-$V$-procomplexes over $S/R$ \cite[Proposition 1.6]{LZ04}.
+This article reports a complete formalization of \cite[Proposition 1.6]{LZ04} in Lean~4 with Mathlib \cite{Mathlib}.
+
+Assume:
+\begin{enumerate}
+\item[\textup{(Inv)}]\phantomsection\label{hyp:inv} every integer prime to $p$ is a unit in $R$ and in $S$.
+\end{enumerate}
+In Lean, \hyperref[hyp:inv]{(Inv)} is the pair of hypotheses \lean{hR} and \lean{hZ}.
+By \hyperref[hyp:inv]{(Inv)}, the ideal $V W_{n-1}(S)\subset W_n(S)$ carries canonical divided powers, see \Cref{prop:canonical-pd}.
+
+\begin{introthm}[\Cref{thm:main}]\label{introthm:main}
+Assume \hyperref[hyp:inv]{(Inv)}.
+Then there is an $F$-$V$-procomplex $W_\bullet\Omega^\bullet_{S/R}$ over $S/R$ with the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{introthm:main-deg0} For every $n$, there is a bijection
+\[W_n\Omega^0_{S/R}\xlongrightarrow{\simeq} W_n(S).\]
+\item\label{introthm:main-quot} For every $n$, there are surjective maps of levels
+\[U_{n+1}\lra \overline{U}_{n+1}\lra W_{n+1}\Omega^\bullet_{S/R}.\]
+In the construction, $U_{n+1}$ is the divided power de Rham complex of $W_{n+1}(S)/W_{n+1}(R)$, and the two maps are the quotient maps by the ideals $I_{n+1}$ and $J_{n+1}$ of \Cref{constr:I} and \Cref{constr:J}.
+\item\label{introthm:main-obj} $W_\bullet\Omega^\bullet_{S/R}$ is relative over $W_\bullet(R)$ and strictly graded commutative, see \Cref{defn:target}.
+\item\label{introthm:main-init} For every $F$-$V$-procomplex $E$ over $S/R$ that is relative over $W_\bullet(R)$ and strictly graded commutative, there is a unique morphism of $F$-$V$-procomplexes
+\[W_\bullet\Omega^\bullet_{S/R}\lra E.\]
+\end{enumerate}
+\end{introthm}
+
+\Cref{introthm:main} is the declaration \lean{DRW.relativeDRW_isInitial} in \lean{RelativeDRWInitialGlobal.lean}, exported by the entry module \lean{RelativeDRWInitial.lean}.
+Its proof contains no \lean{sorry}.
+The declaration depends only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The module \lean{RelativeDRWInitialAudit.lean} checks these axioms during every build, see \Cref{sec:produced}.
+
+\Cref{sec:design} explains how the statement is encoded.
+\Cref{sec:pd} treats divided powers and the divided power de Rham complex.
+\Cref{sec:frob} constructs the Frobenius on divided power differentials.
+\Cref{sec:fv} gives the definition of $F$-$V$-procomplexes.
+\Cref{sec:construction} constructs $W_\bullet\Omega^\bullet_{S/R}$.
+\Cref{sec:initiality} proves initiality.
+\Cref{sec:produced} explains how the formalization was produced.
+\Cref{sec:scope} describes the scope of the statement.
+\Cref{app:index} indexes the main declarations.
+
+Every statement below followed by a Lean pointer is proved without \lean{sorry}.
+Names are given up to the namespace \lean{DRW}.
+Paths are relative to the folder \lean{MyProject/dRW_LZ/} of the repository.
+
+\section{How the statement is encoded}\label{sec:design}
+
+\subsection{Levels}
+A projective system of differential graded algebras is encoded level by level.
+
+\begin{defn}\label{defn:level}
+Let $n\geq0$.
+A \textbf{level} over $W_n(S)$ consists of the following data.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $W_n(S)$-modules $P^i$ for $i\geq0$.
+\item A biadditive multiplication
+\[P^i\times P^j\lra P^{j+i},\qquad (x,y)\longmapsto xy,\]
+which is associative and has a unit $1\in P^0$.
+\item An additive differential
+\[d\colon P^i\lra P^{i+1}\]
+with $d\circ d=0$ and $d(xy)=(dx)y+(-1)^i x\,dy$ for $x\in P^i$.
+\item A ring map
+\[W_n(S)\lra P^0.\]
+\end{enumerate}
+A \textbf{map of levels} is a family of additive maps of the graded pieces commuting with the multiplication, the unit, $d$ and the structure maps.
+\end{defn}
+
+\noindent Lean: \lean{LevelDGA} and \lean{LevelDGA.Hom} in \lean{LevelDGA.lean}.
+The degree of a product is written $j+i$, so that the unit law and the Leibniz rule hold without a cast.
+
+\begin{conv}\label{conv:level-zero}
+In Lean, the levels are indexed by all $n\geq0$.
+The ring $W_0(S)$ is the zero ring, so the level $n=0$ is the zero algebra.
+This is a convention, and it imposes no condition on the levels with $n\geq1$, which are the differential graded algebras $P_n$ of \cite[Definition 1.4]{LZ04}.
+The identities of \Cref{defn:fv} that link adjacent levels are stated for the following levels.
+\begin{itemize}[nosep]
+\item $\wR\wV=\wV\wR$ is imposed on $P_m$ for $m\geq2$, so that all levels occurring in it are positive.
+For $m=1$ it would read $\wR\wV x=\wV\wR x=0$ for $x\in P_1$, because $P_0=0$, and this is not imposed.
+\item $\wR\wF=\wF\wR$ is imposed on $P_m$ for $m\geq2$.
+For $m=2$ both sides lie in $P_0=0$, so this instance holds automatically.
+\end{itemize}
+\end{conv}
+
+\noindent Lean: the fields \lean{FVProComplex.R_V} and \lean{FVProComplex.R_F} in \lean{FVProComplex.lean}, both stated for elements of the level $n+2$, with $n\geq0$.
+
+\subsection{Initiality in a full subcategory}\label{subsec:initiality-encoding}
+\Cref{introthm:main}\ref{introthm:main-init} is initiality in a full subcategory of the category of $F$-$V$-procomplexes.
+The subcategory is given by a predicate on objects.
+For a predicate $\mathcal{P}$ and an $F$-$V$-procomplex $C$, the proposition \lean{FVProComplex.IsInitialAmong} $\mathcal{P}$ $C$ states that for every $E$ with $\mathcal{P}(E)$ there is exactly one morphism $C\to E$.
+For \Cref{introthm:main}, the predicate is \lean{RelativeDRWPaperObject} of \Cref{defn:target}.
+In Lean, $R$, $S$ and the graded pieces of $E$ lie in one universe.
+
+\subsection{Two-stage quotients}
+Let $P$ be a level.
+A \textbf{homogeneous differential ideal} of $P$ is a family of submodules $K^i\subset P^i$ closed under multiplication on both sides and under $d$.
+The construction of \cite[\S1.3]{LZ04} defines $W_{n+1}\Omega^\bullet_{S/R}$ as a quotient of the divided power de Rham complex by a homogeneous differential ideal, followed by a quotient by a second homogeneous differential ideal.
+The formalization keeps both stages.
+In Lean, a homogeneous differential ideal is a \lean{LevelDGA.HomogeneousDGAIdeal}.
+The quotient level and its universal property are \lean{HomogeneousDGAIdeal.quotientLevel} and \lean{HomogeneousDGAIdeal.quotientFactor} in \lean{LevelQuotient.lean}.
+
+\section{Divided powers and the divided power de Rham complex}\label{sec:pd}
+
+\subsection{Divided powers}
+Let $A$ be a ring and $I\subset A$ an ideal.
+A \textbf{divided power structure} on $I$ is a family of maps $\gamma_k\colon I\to I$, $k\geq1$, as in \cite[\S1.1]{LZ04}.
+In Lean, a divided power structure is the structure \lean{PDStructure} in \lean{DividedPowers.lean}.
+
+\begin{prop}\label{prop:canonical-pd}
+Assume that every integer prime to $p$ is a unit in $S$.
+Then for every $n\geq1$ the ideal
+\[V W_{n-1}(S)\subset W_n(S)\]
+carries a divided power structure with
+\[\gamma_k(Vx)=\frac{p^{k-1}}{k!}V(x^k),\qquad x\in W_{n-1}(S),\ k\geq1.\]
+\end{prop}
+
+\noindent The divided power structure of \Cref{prop:canonical-pd} is the one of \cite[\S1.1]{LZ04}.
+Lean: \lean{verschiebungIdealPD} and \lean{truncVerschiebungIdealPD} in \lean{DividedPowers.lean}.
+The factor $p^{k-1}/k!$ is a $p$-integral rational number, and its prime-to-$p$ part is inverted by hypothesis.
+
+\subsection{Divided power differentials}
+Let $A\to B$ be a ring map, $J\subset B$ an ideal with divided powers $\gamma$, and $M$ a $B$-module.
+A \textbf{PD-derivation} $\delta\colon B\to M$ is an $A$-linear derivation with
+\[\delta(\gamma_k(b))=\gamma_{k-1}(b)\,\delta(b),\qquad b\in J,\ k\geq1,\]
+see \cite[Definition 1.1]{LZ04}.
+The \textbf{module of divided power differentials} $\Omega^1_{B/A,\gamma}$ is the quotient of the K\"ahler differentials $\Omega^1_{B/A}$ by the submodule generated by the elements $d(\gamma_k(b))-\gamma_{k-1}(b)\,db$.
+The map $b\mapsto db$ is the universal PD-derivation
+\[d\colon B\lra\Omega^1_{B/A,\gamma}.\]
+
+\noindent Lean: \lean{PDDerivation}, \lean{PDDifferential}, \lean{universalPDDerivation} and \lean{pdDerivationEquiv} in \lean{PDDerivation.lean}.
+
+\subsection{The divided power de Rham complex}
+The \textbf{divided power de Rham complex} is
+\[\Omega^\bullet_{B/A,\gamma}=\bigwedge\nolimits^\bullet_B\Omega^1_{B/A,\gamma},\]
+with the differential extending the universal PD-derivation by the Leibniz rule.
+As for the ordinary de Rham complex \cite[Tag 0FKF]{SP}, the differential is determined by
+\[d(b_0\,db_1\wedge\cdots\wedge db_q)=db_0\wedge db_1\wedge\cdots\wedge db_q.\]
+In Lean, the differential is constructed with jet modules.
+
+\noindent Lean: \lean{PDOmega} and \lean{pdDeRhamDifferential} in \lean{PDDeRham.lean}, with $d\circ d=0$ in \lean{pdDeRhamDifferential_sq}.
+Functoriality along PD-compatible maps is \lean{pdOmegaMap} in \lean{PDFunct.lean}.
+The graded multiplication is \lean{pdOmegaMul} in \lean{PDOmegaGradedAlgebra.lean}.
+
+\begin{prop}\label{prop:raw-level}
+Assume \hyperref[hyp:inv]{(Inv)}.
+For $n\geq0$, let $U_n$ be the divided power de Rham complex of $W_n(S)/W_n(R)$ with respect to the divided powers of \Cref{prop:canonical-pd}.
+Then $U_n$ is a level, see \Cref{defn:level}, with the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item\label{prop:raw-level-comm} For $x\in U_n^i$ and $y\in U_n^j$,
+\[xy=(-1)^{ij}yx.\]
+\item\label{prop:raw-level-strict} For $x\in U_n^i$ with $i$ odd,
+\[x^2=0.\]
+\end{enumerate}
+\end{prop}
+
+\noindent Lean: \lean{rawPDLevel}, \lean{rawPDLevel_graded_comm} and \lean{rawPDLevel_odd_sq}.
+
+\begin{proof}
+Part~\ref{prop:raw-level-comm} reduces to the Koszul sign rule in the exterior algebra.
+For part~\ref{prop:raw-level-strict}, write $i=q+1$.
+Since $\Omega^1_{W_n(S)/W_n(R),\gamma}$ is generated by the elements $db$, the module $U_n^i$ is generated over $W_n(S)$ by the products $d b_0\wedge\cdots\wedge d b_q$.
+The square of such a product contains every factor twice, so the square is zero.
+By part~\ref{prop:raw-level-comm}, $xy+yx=0$ for $x,y\in U_n^i$.
+So the map $x\mapsto x^2$ is additive on $U_n^i$, and it is quadratic for the $W_n(S)$-module structure.
+Hence $x^2=0$ for all $x\in U_n^i$.
+\end{proof}
+
+\noindent The last step is \lean{LevelDGA.mul_self_eq_zero_of_span} in \lean{OddSquare.lean}.
+
+\section{The Frobenius on divided power differentials}\label{sec:frob}
+
+This section constructs the Frobenius on divided power differentials in degree one, following \cite[\S1.1]{LZ04}.
+
+\subsection{The key Witt vector identity}
+For $x,y\in S$, define $\tau\in W(S)$ by
+\[[x+y]=[x]+[y]+V\tau.\]
+The additivity of the Frobenius on differentials rests on the identity
+\begin{equation}\label{eq:key}
+\sum_{\substack{i+j+k=p\\ i,j,k<p}}\frac{(p-1)!}{i!\,j!\,k!}[x]^i[y]^j(V\tau)^k+\alpha_p(V\tau)=\tau
+\end{equation}
+in $W(S)$, see \cite[(1.10)]{LZ04}.
+Here $\alpha_p$ is the divided power operation of \Cref{prop:canonical-pd} rescaled by $(p-1)!$.
+
+\noindent Lean: \lean{keyIdentity} in \lean{KeyIdentity.lean}.
+The proof first shows $p$ times \eqref{eq:key} for every ring (\lean{keyIdentity_mul}).
+It then cancels $p$ for $p$-torsion-free rings (\lean{keyIdentity_of_torsionFree}, using \lean{WittTorsion.lean}).
+The general case follows from the universal case over a polynomial ring over $\Z_{(p)}$.
+
+\subsection{The map on PD-differentials}
+Write $\Omega^1_{W(S)}$ for the module of divided power differentials of $W(S)/\Z$ with respect to the divided powers of \Cref{prop:canonical-pd}.
+The Frobenius in degree one is the map
+\[\wF\colon\Omega^1_{W(S)}\lra\Omega^1_{W(S)},\qquad d[x]\longmapsto[x]^{p-1}d[x],\quad dVy\longmapsto dy,\]
+see \cite[(1.6), (1.15)]{LZ04}.
+The map $\wF$ is semilinear for the Witt vector Frobenius.
+By \eqref{eq:key}, $\wF$ is additive, see \cite[Proposition 1.3]{LZ04}.
+
+\noindent Lean: \lean{F_on_PD_differentials} in \lean{FrobeniusPD.lean}, additivity \lean{fnui_add} in \lean{FrobeniusPDAdd.lean}, and the truncated relative version \lean{relativeFrobeniusDegreeOneData} in \lean{FrobeniusTrunc.lean}.
+
+\section{\texorpdfstring{$F$-$V$-procomplexes}{F-V-procomplexes}}\label{sec:fv}
+
+\begin{defn}\label{defn:fv}
+An \textbf{$F$-$V$-procomplex} over $S/R$ consists of the following data.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $n\geq0$, a level $P_n$ over $W_n(S)$, see \Cref{defn:level}.
+\item Restriction maps $\wR\colon P_{n+1}\to P_n$ of differential graded algebras, compatible with the structure maps and with the truncation $W_{n+1}(S)\to W_n(S)$.
+\item Additive maps $\wF\colon P_{n+1}\to P_n$ and $\wV\colon P_n\to P_{n+1}$ of graded groups.
+\end{enumerate}
+These data satisfy the following identities.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{defn:fv-F} $\wF$ is multiplicative, and $\wF$ and $\wV$ are compatible with the structure maps from $W_\bullet(S)$.
+\item\label{defn:fv-FV} $\wF\wV=p$ and $\wF d\wV=d$.
+\item\label{defn:fv-Teich} $\wF d[a]=[a]^{p-1}d[a]$ for $a\in S$.
+\item\label{defn:fv-proj} $\wV(\omega\,\wF\eta)=\wV(\omega)\,\eta$ for $\omega\in P_n$ and $\eta\in P_{n+1}$.
+\item\label{defn:fv-R} $\wR\wF=\wF\wR$ and $\wR\wV=\wV\wR$ on $P_m$ for $m\geq2$, see \Cref{conv:level-zero}.
+\item\label{defn:fv-dp} $d(p\cdot1)=0$ and $d\wV(1)=0$ in every $P_n$.
+\end{enumerate}
+A \textbf{morphism} of $F$-$V$-procomplexes is a family of maps of levels commuting with $\wR$, $\wF$, $\wV$ and the structure maps.
+\end{defn}
+
+\noindent Lean: \lean{FVProComplex} and \lean{FVProComplex.Hom} in \lean{FVProComplex.lean}.
+Items \ref{defn:fv-F}--\ref{defn:fv-proj} are the conditions of \cite[Definition 1.4]{LZ04}.
+The identities \ref{defn:fv-R} are not stated explicitly in \cite[Definition 1.4]{LZ04}; in the construction of \cite[\S1.3]{LZ04}, $\wF$ and $\wV$ are compatible with the restriction maps.
+They are imposed only for $m\geq2$, see \Cref{conv:level-zero}.
+The identities \ref{defn:fv-dp} hold in the setting of \cite[Definition 1.4]{LZ04}, since $d$ is $W_n(R)$-linear and $p\cdot1$ and $\wV(1)$ lie in the image of $W_n(R)$.
+
+\begin{defn}\label{defn:target}
+Let $E$ be an $F$-$V$-procomplex over $S/R$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $E$ is \textbf{relative over $W_\bullet(R)$} if $d$ vanishes on the image of $W_n(R)$ in $E_n^0$ for every $n$.
+\item $E$ is \textbf{graded commutative} if $xy=(-1)^{ij}yx$ for $x\in E_n^i$ and $y\in E_n^j$.
+\item $E$ is \textbf{strictly graded commutative} if $E$ is graded commutative and $x^2=0$ for every $x\in E_n^i$ with $i$ odd.
+\end{enumerate}
+\end{defn}
+
+\noindent Lean: \lean{FVProComplex.RelativeDRWPaperObject} in \lean{RelativeDRWInitialInitiality.lean}, with fields \lean{relative}, \lean{graded_comm} and \lean{odd_sq}.
+
+\begin{remark}\label{rmk:strict}
+If $p$ is odd, then graded commutativity implies strict graded commutativity.
+Indeed, for $x$ of odd degree, $2x^2=0$, and $2$ is a unit in $W_n(S)$ by \hyperref[hyp:inv]{(Inv)}.
+If $p=2$, then graded commutativity does not imply strict graded commutativity, see \lean{DGACharacteristicTwoCounterexample.lean}.
+So for $p=2$ the category of \Cref{introthm:main}\ref{introthm:main-init} is smaller than the category of \cite[Proposition 1.6]{LZ04}, whose differential graded algebras are only assumed to be graded commutative.
+\end{remark}
+
+\begin{prop}\label{prop:pd-derived}
+Assume \hyperref[hyp:inv]{(Inv)}.
+Let $E$ be a relative and graded commutative $F$-$V$-procomplex over $S/R$.
+Let $\gamma$ be the divided powers of \Cref{prop:canonical-pd}.
+Then for every $n$, every $b\in VW_{n-1}(S)$ and every $k\geq1$,
+\[d(\gamma_k(b))=\gamma_{k-1}(b)\,db\quad\text{in }E_n^1.\]
+\end{prop}
+
+\noindent Lean: \lean{FVProComplex.RelativeDRWPaperObject.pd}, stated for strictly graded commutative $E$, and \lean{FVProComplex.isPDOnVerschiebung_of_relative_central}, which uses only relativity and the centrality of the scalars.
+\Cref{prop:pd-derived} is the analogue of \cite[Lemma 1.5]{LZ04}.
+So the divided power condition is a consequence of the other conditions in \Cref{defn:target}, and is not part of the predicate.
+
+\section{The construction}\label{sec:construction}
+
+Assume \hyperref[hyp:inv]{(Inv)}.
+The construction is recursive in $n$ and follows \cite[\S1.3]{LZ04}.
+
+\subsection{The base case}\label{subsec:base}
+At level one, $W_1(S)=S$ and the divided powers on $V W_0(S)=0$ are trivial.
+For trivial divided powers on the zero ideal, the divided power de Rham complex is the de Rham complex.
+
+\noindent Lean: \lean{pdDifferentialEquivKaehler} and \lean{pdOmegaEquivDeRham} in \lean{LevelOne.lean}, for an algebra $B$ over $A$ with the trivial divided powers on the zero ideal.
+In Lean, the recursion starts at the zero level $n=0$, and \Cref{constr:I} and \Cref{constr:J} are also applied for $n=0$.
+The identifications $U_1\cong\Omega^\bullet_{S/R}$ and $W_1\Omega^\bullet_{S/R}\cong\Omega^\bullet_{S/R}$ are not formalized.
+
+\subsection{The first ideal}
+\begin{constr}\label{constr:I}
+Let $n\geq1$ and suppose that the level $W_n\Omega^\bullet_{S/R}$ has been constructed as a quotient of $U_n$.
+For every $i\geq1$ and every relation
+\[\sum_l\xi^{(l)}d\eta_1^{(l)}\cdots d\eta_i^{(l)}=0\quad\text{in }W_n\Omega^i_{S/R},\qquad \xi^{(l)},\eta_j^{(l)}\in W_n(S),\]
+consider the elements
+\[\sum_l V\xi^{(l)}\,dV\eta_1^{(l)}\cdots dV\eta_i^{(l)}\quad\text{and}\quad\sum_l dV\xi^{(l)}\,dV\eta_1^{(l)}\cdots dV\eta_i^{(l)}\]
+of $U_{n+1}$.
+The \textbf{first ideal} $I_{n+1}\subset U_{n+1}$ is the homogeneous differential ideal generated by these elements.
+Write
+\[\overline{U}_{n+1}=U_{n+1}/I_{n+1}.\]
+\end{constr}
+
+\noindent Lean: \lean{verschiebungSeeds} and \lean{verschiebungIdealLZ} in \lean{VerschiebungQuotient.lean}, with the recursive version in \lean{RelativeDRWInitialConstruction.lean}.
+Relations are encoded by formal expressions, \lean{RawFormExpr} in \lean{RawFormExpr.lean}.
+By construction of $I_{n+1}$, the formula
+\[\wV\colon W_n\Omega^\bullet_{S/R}\lra \overline{U}_{n+1},\qquad \xi\,d\eta_1\cdots d\eta_i\longmapsto V\xi\,dV\eta_1\cdots dV\eta_i,\]
+is well defined.
+In Lean, the map $\wV$ is \lean{verschiebungMap} in \lean{VerschiebungMap.lean}.
+The Frobenius of \Cref{sec:frob} extends multiplicatively to all degrees, kills $I_{n+1}$, and descends to a map
+\[\overline{\wF}\colon\overline{U}_{n+1}\lra W_n\Omega^\bullet_{S/R}.\]
+
+\subsection{The second ideal}
+\begin{constr}\label{constr:J}
+The \textbf{second ideal} $J_{n+1}\subset \overline{U}_{n+1}$ is the homogeneous differential ideal generated by the elements
+\[\wV(\omega\,\overline{\wF}\eta)-\wV(\omega)\,\eta,\qquad \omega\in W_n\Omega^\bullet_{S/R},\ \eta\in \overline{U}_{n+1}.\]
+The next level is
+\[W_{n+1}\Omega^\bullet_{S/R}=\overline{U}_{n+1}/J_{n+1}.\]
+\end{constr}
+
+\noindent Lean: \lean{projRelSeeds}, \lean{projectionFormulaIdeal} and \lean{finalLevel} in \lean{ProjectionFormula.lean}.
+The Frobenius kills $J_{n+1}$ (\lean{frobeniusKillsProjectionIdeal_of_FV}), so $\wF$ and $\wV$ are defined on $W_{n+1}\Omega^\bullet_{S/R}$.
+
+\subsection{Restriction}
+The truncation $W_{n+1}(S)\to W_n(S)$ induces a map of levels $U_{n+1}\to U_n$.
+The restriction
+\[\wR\colon W_{n+1}\Omega^\bullet_{S/R}\lra W_n\Omega^\bullet_{S/R}\]
+is induced by the map $U_{n+1}\to U_n$.
+To see that it descends, one shows by induction on $n$ that the truncation maps $I_{n+1}$ into $I_n$ and $J_{n+1}$ into $J_n$.
+
+\noindent Lean: \lean{recursiveRestrictionStep} in \lean{RecursiveRestriction.lean}, with the ideal descent in \lean{RestrictionIdealDescent.lean} and the files \lean{RecursiveRestriction*.lean}.
+
+\begin{prop}\label{prop:RF-RV}
+Then for every $n$, the restriction maps commute with the Frobenius and the Verschiebung:
+\[\wR\wF=\wF\wR,\qquad \wR\wV=\wV\wR.\]
+\end{prop}
+
+\noindent Lean: \lean{recursiveRestrictionStep_R_F} and \lean{recursiveRestrictionStep_R_V} in \lean{RecursiveFiniteStage.lean}.
+
+\begin{proof}
+On $\overline{U}_{n+1}$, the identity $\wR\wV=\wV\wR$ holds on generators $V\xi\,dV\eta_1\cdots dV\eta_i$, since the truncation commutes with $V$ on Witt vectors.
+In Lean, the identity on generators is \lean{degreeOne_stageV_expected} in \lean{RecursiveRestrictionBase.lean}.
+The quotient map by $J_{n+1}$ commutes with $\wR$, which gives the identity on $W_{n+1}\Omega^\bullet_{S/R}$ (\lean{degreeOneFinalRestriction_verschiebung_naturality} in \lean{RestrictionFrobenius.lean}).
+The identity for $\wF$ is proved in the same way.
+\end{proof}
+
+\subsection{Assembly}
+The levels, restrictions, Frobenius and Verschiebung assemble into an $F$-$V$-procomplex.
+
+\noindent Lean: \lean{relativeDRWComplex} in \lean{RelativeDRWInitialAssembly.lean}.
+The bijection of \Cref{introthm:main}\ref{introthm:main-deg0} is \lean{relativeDRWComplex_degree_zero}, an equivalence of types.
+The bijection holds because $I_{n+1}$ and $J_{n+1}$ vanish in degree zero.
+Strict graded commutativity of every level, \lean{relativeDRWLevel_odd_sq}, follows from \Cref{prop:raw-level}\ref{prop:raw-level-strict}, since each level is a quotient of $U_n$.
+
+\section{Initiality}\label{sec:initiality}
+
+\begin{thm}\label{thm:main}
+Assume \hyperref[hyp:inv]{(Inv)}.
+Then $W_\bullet\Omega^\bullet_{S/R}$ satisfies \ref{introthm:main-deg0}--\ref{introthm:main-init} of \Cref{introthm:main}.
+\end{thm}
+
+\noindent Lean: \lean{relativeDRW_isInitial}, of type \lean{RelativeDRWConclusion}, both in \lean{RelativeDRWInitialGlobal.lean}.
+Item \ref{introthm:main-obj} is the field \lean{intended_category_member}, and item \ref{introthm:main-init} is the field \lean{initial}.
+
+\begin{proof}
+Let $E$ be a relative and strictly graded commutative $F$-$V$-procomplex.
+The proof has three steps.
+
+\textbf{Step 1: levelwise maps.}
+By \Cref{prop:pd-derived}, $a\mapsto da$ is a PD-derivation $W_n(S)\to E_n^1$.
+By the universal property of $\Omega^1$, it induces a map $\Omega^1_{W_n(S)/W_n(R),\gamma}\to E_n^1$.
+By strict graded commutativity, this map extends multiplicatively to a map of levels $U_n\to E_n$.
+
+\noindent Lean: \lean{RelativeDRWInitialInitiality.lean}.
+
+\textbf{Step 2: the maps kill $I_{n+1}$ and $J_{n+1}$.}
+By induction on $n$, the map $U_{n+1}\to E_{n+1}$ sends the generators of $I_{n+1}$ to the corresponding expressions in $\wV$ and $d\wV$ in $E_{n+1}$.
+These vanish by the induction hypothesis.
+The generators of $J_{n+1}$ map to zero by the projection formula \ref{defn:fv-proj} in $E$.
+So the map factors through $W_{n+1}\Omega^\bullet_{S/R}$.
+
+\textbf{Step 3: compatibility and uniqueness.}
+The factored maps commute with $\wR$, $\wF$ and $\wV$, see \lean{RelativeDRWTargetFactorData.hom}.
+A map of levels out of $U_n$ is determined by its values on $W_n(S)$ in degree zero, since $U_n$ is generated by $W_n(S)$ and $dW_n(S)$ (\lean{rawLevelHom_unique} in \lean{RawLevelUniqueness.lean}).
+Since the quotient maps are surjective, the same holds for $W_n\Omega^\bullet_{S/R}$.
+Hence the morphism $W_\bullet\Omega^\bullet_{S/R}\to E$ is unique.
+\end{proof}
+
+\section{How the formalization was produced}\label{sec:produced}
+
+The mathematical design is due to the author.
+The design includes the encoding by levels of \Cref{defn:level}, the target category of \Cref{defn:target}, and the recursion of \Cref{constr:I} and \Cref{constr:J}.
+The Lean code was written with the AI coding tool Freebuff (formerly Codebuff), using the models available to it at the time, and checked by the Lean compiler.
+The final cleanup, the proof of $\wR\wV=\wV\wR$ for the constructed complex and the proof of strict graded commutativity were done with Claude.
+The text of this article was drafted with Claude, from the formalization and under the author's direction.
+
+\subsection{Verification}
+The theorem and its dependencies consist of 68 Lean files.
+The library builds with \texttt{lake build} and contains no \lean{sorry}.
+The module \lean{RelativeDRWInitialAudit.lean} wraps each \texttt{\#print axioms} command in \texttt{\#guard\_msgs}.
+So the build fails unless each audited declaration depends exactly on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The continuous integration of the repository runs \texttt{lake build} on every push.
+
+\section{Scope of the statement}\label{sec:scope}
+
+\subsection{Hypotheses}
+In \cite[\S1.1]{LZ04}, $R$ is a $\Z_{(p)}$-algebra and $S$ is an $R$-algebra.
+The condition that $R$ is a $\Z_{(p)}$-algebra and $S$ an $R$-algebra is equivalent to \hyperref[hyp:inv]{(Inv)}.
+\Cref{prop:pd-derived} uses \hyperref[hyp:inv]{(Inv)} for $R$ as well as for $S$.
+
+\subsection{The specification of the construction}
+In Lean, \Cref{introthm:main}\ref{introthm:main-quot} is the record \lean{LevelStandardConstructionStep}.
+The record contains the three levels and the two surjective maps.
+That $U_{n+1}$ is the divided power de Rham complex and that the maps are the quotient maps by $I_{n+1}$ and $J_{n+1}$ holds by the definition of \lean{relativeDRWComplex}.
+
+\subsection{Further results of Langer and Zink}
+For the \'etale base change \cite[Proposition 1.7]{LZ04}, the module \lean{Standard.lean} contains an interface \lean{EtaleBaseChangeData}, which takes the base change isomorphism levelwise as input and transports the structure.
+
+\subsection{Relation to the Tau Ceti roadmap}\label{subsec:tauceti}
+The Tau Ceti project develops a Lean library downstream of Mathlib.
+The Tau Ceti roadmap for crystalline cohomology contains the item ``CR.4.6 The classical and the relative de Rham--Witt complex'' \cite[CR.4.6]{TauCeti}.
+The sub-item ``Initial relative de Rham--Witt complex'' of CR.4.6 states \cite[Proposition 1.6]{LZ04} for a map $A\to R$ of $\Z_{(p)}$-algebras, with strictly graded commutative differential graded algebras.
+In the notation of the present article, $A\to R$ is $R\to S$, and the level $r$ is $n$.
+\Cref{introthm:main} formalizes the existence and uniqueness part of that sub-item.
+The sub-item needs the following inputs, which are also formalized here:
+\begin{itemize}[nosep]
+\item relative Frobenius--Verschiebung procomplexes \cite[CR.4.6]{TauCeti}, see \Cref{defn:fv};
+\item canonical divided powers on the Verschiebung ideal \cite[CR.4.4]{TauCeti}, see \Cref{prop:canonical-pd};
+\item universal divided power differentials and the divided power de Rham complex \cite[CR.1.3]{TauCeti}, see \Cref{sec:pd}.
+\end{itemize}
+
+The roadmap and the present article agree in the following points.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Differential graded algebras are strictly graded commutative, also for $p=2$, see \Cref{rmk:strict}.
+\item Restriction commutes with $\wF$ and $\wV$, see \Cref{defn:fv}\ref{defn:fv-R}.
+\item The differential is $W_n(R)$-linear.
+Here, the differential vanishes on the image of $W_n(R)$, see \Cref{defn:target}, and so is $W_n(R)$-linear by the Leibniz rule.
+\item The construction is by the two ideals of \Cref{constr:I} and \Cref{constr:J}.
+\item The map from the divided power de Rham complex $U_n$ to $W_n\Omega^\bullet_{S/R}$ is surjective, see \Cref{introthm:main}\ref{introthm:main-quot}.
+\end{enumerate}
+
+The roadmap and the present article differ in the following points.
+\begin{enumerate}[label=\textup{(\alph*)},resume]
+\item The roadmap indexes levels by $r\geq1$, while the Lean levels are indexed by $n\geq0$.
+The zero level is a convention ($P_0=0$ since $W_0(S)=0$) and imposes no extra condition: the identities $\wR\wV=\wV\wR$ and $\wR\wF=\wF\wR$ are stated on $P_m$ for $m\geq2$, so that the target class agrees with the one of the roadmap, see \Cref{conv:level-zero}.
+Imposing $\wR\wV=\wV\wR$ also on $P_1$ would force $\wR\wV x=0$ for $x\in P_1$, which is not part of the roadmap.
+\item The roadmap asks for an isomorphism of rings $W_n\Omega^0_{S/R}\cong W_n(S)$.
+Here, the bijection of \Cref{introthm:main}\ref{introthm:main-deg0} is the inverse of a map $W_n(S)\to W_n\Omega^0_{S/R}$ that is additive and multiplicative, and the bijection is not stated in Lean as an isomorphism of rings.
+\item The roadmap asks for $W_1\Omega^\bullet_{S/R}\cong\Omega^\bullet_{S/R}$, which is not formalized here, see \Cref{subsec:base}.
+\item In Lean, the targets of initiality lie in the universe of $R$ and $S$, see \Cref{subsec:initiality-encoding}.
+\item The following statements of the sub-item are not formalized here:
+\begin{itemize}[nosep]
+\item surjectivity of the restriction maps $W_{n+1}\Omega^q_{S/R}\to W_n\Omega^q_{S/R}$;
+\item functoriality in commutative squares of ring maps;
+\item invariance under surjective maps of the base;
+\item initiality among families without restriction maps.
+\end{itemize}
+\end{enumerate}
+
+\section*{Acknowledgments}
+The formalization builds on Mathlib \cite{Mathlib}, in particular on the Witt vectors of Commelin and Lewis \cite{CL21}.
+
+\appendix
+
+\section{Index of main declarations}\label{app:index}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.38\textwidth}p{0.34\textwidth}p{0.18\textwidth}}
+Declaration & File & Reference\\
+\hline
+\lean{truncVerschiebungIdealPD} & \lean{DividedPowers.lean} & \Cref{prop:canonical-pd}\\
+\lean{PDDifferential} & \lean{PDDerivation.lean} & \Cref{sec:pd}\\
+\lean{PDOmega} & \lean{PDDeRham.lean} & \Cref{sec:pd}\\
+\lean{rawPDLevel_odd_sq} & \lean{OddSquare.lean} & \Cref{prop:raw-level}\\
+\lean{keyIdentity} & \lean{KeyIdentity.lean} & \eqref{eq:key}\\
+\lean{F_on_PD_differentials} & \lean{FrobeniusPD.lean} & \Cref{sec:frob}\\
+\lean{FVProComplex} & \lean{FVProComplex.lean} & \Cref{defn:fv}\\
+\lean{RelativeDRWPaperObject} & \lean{RelativeDRWInitialInitiality.lean} & \Cref{defn:target}\\
+\lean{RelativeDRWPaperObject.pd} & \lean{RelativeDRWInitialInitiality.lean} & \Cref{prop:pd-derived}\\
+\lean{verschiebungIdealLZ} & \lean{VerschiebungQuotient.lean} & \Cref{constr:I}\\
+\lean{projectionFormulaIdeal} & \lean{ProjectionFormula.lean} & \Cref{constr:J}\\
+\lean{recursiveRestrictionStep_R_V} & \lean{RecursiveFiniteStage.lean} & \Cref{prop:RF-RV}\\
+\lean{relativeDRWComplex} & \lean{RelativeDRWInitialAssembly.lean} & \Cref{sec:construction}\\
+\lean{relativeDRW_isInitial} & \lean{RelativeDRWInitialGlobal.lean} & \Cref{thm:main}\\
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{Mathlib}
+
+\bibitem[CL21]{CL21}
+J.~Commelin and R.~Y.~Lewis, \emph{Formalizing the ring of Witt vectors}, in: Proceedings of the 10th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2021).
+
+\bibitem[LZ04]{LZ04}
+A.~Langer and T.~Zink, \emph{De Rham--Witt cohomology for a proper and smooth morphism}, J. Inst. Math. Jussieu \textbf{3} (2004), no.~2, 231--314, doi:10.1017/S1474748004000088.
+
+\bibitem[Mathlib]{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381, doi:10.1145/3372885.3373824.
+
+\bibitem[SP]{SP}
+The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}.
+
+\bibitem[TC]{TauCeti}
+The Tau Ceti project, \emph{Crystalline cohomology roadmap}, \url{https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/CrystallineCohomology/README.md}, accessed 12 December 2026.
+
+\end{thebibliography}
+
+\end{document}

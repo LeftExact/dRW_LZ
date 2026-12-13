@@ -1,0 +1,17 @@
+name = "my_project"
+version = "0.1.0"
+defaultTargets = ["MyProject", "my_project"]
+moreLeanArgs = ["--threads=1"]
+moreServerArgs = ["--threads=1", "--memory=8192"]
+
+[[lean_lib]]
+name = "MyProject"
+globs = ["MyProject.+"]
+
+[[lean_exe]]
+name = "my_project"
+root = "Main"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
