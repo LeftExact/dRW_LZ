@@ -9,7 +9,7 @@ The development includes canonical divided powers on Witt vectors, PD-differenti
 
 Langer–Zink, Proposition 1.6 (Theorem 5.6 in the author's notes) is proved without `sorry` as `DRW.relativeDRW_isInitial`.
 It depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
-The module [`RelativeDRWInitialAudit.lean`](MyProject/dRW_LZ/RelativeDRWInitialAudit.lean) checks this with `#guard_msgs` during every build, so the build fails if the axiom list changes.
+The module [`RelativeDRWInitialAudit.lean`](dRW_LZ/RelativeDRWInitialAudit.lean) checks this with `#guard_msgs` during every build, so the build fails if the axiom list changes.
 
 ### Mathematical setting
 
@@ -43,7 +43,7 @@ Frobenius is a map of graded algebras, and the identities `FV = p`, `FdV = d`, `
 ### The statement
 
 ```lean
-import MyProject.dRW_LZ.RelativeDRWInitial
+import dRW_LZ.RelativeDRWInitial
 
 noncomputable section
 
@@ -79,7 +79,7 @@ So `R∘V = V∘R` is not imposed at level `1`, where it would force `R(Vx) = 0`
 The class of targets therefore does not depend on the zero level.
 
 For odd `p`, `odd_sq` follows from `graded_comm`.
-For `p = 2` it does not, see [`DGACharacteristicTwoCounterexample.lean`](MyProject/dRW_LZ/DGACharacteristicTwoCounterexample.lean).
+For `p = 2` it does not, see [`DGACharacteristicTwoCounterexample.lean`](dRW_LZ/DGACharacteristicTwoCounterexample.lean).
 The divided power property of `d` on targets is derived (`RelativeDRWPaperObject.pd`), not assumed.
 In Lean, the targets live in the same universe as `R` and `S`.
 
@@ -144,7 +144,7 @@ Source comments cite the numbering of the author's notes *Divided Powers, PD-Der
 
 ## Repository layout
 
-| Path (under `MyProject/dRW_LZ/` unless stated) | Content |
+| Path (under `dRW_LZ/` unless stated) | Content |
 | --- | --- |
 | `DividedPowers.lean`, `WittTorsion.lean`, `WittTail.lean`, `CanonicalTruncatedWittAlgebra.lean` | PD structures, canonical Witt divided powers, Witt vector facts |
 | `PDDerivation.lean`, `PDDeRham.lean`, `PDOmegaGradedAlgebra.lean`, `PDFunct.lean`, `ExteriorPowerFun.lean`, `CrossExterior.lean`, `PDMap*.lean`, `PDLinearQuotient.lean` | PD-differentials, the PD de Rham complex, multiplication, functoriality |
@@ -159,7 +159,7 @@ Source comments cite the numbering of the author's notes *Divided Powers, PD-Der
 | `Standard.lean` | Level interfaces and conditional étale transport |
 | `DGACharacteristicTwoCounterexample.lean` | Graded commutativity does not imply `x² = 0` when `p = 2` |
 | `Basic.lean` | Overview and import hub |
-| `MyProject/Witt_n/TruncatedFV.lean` | Frobenius and Verschiebung identities for truncated Witt vectors |
+| `dRW_LZ/Witt_n/TruncatedFV.lean` | Frobenius and Verschiebung identities for truncated Witt vectors |
 | `Main.lean` (root) | Executable; imports `Basic.lean` and the audit |
 
 ## Building
@@ -173,11 +173,11 @@ From the repository root:
 
 ```bash
 lake exe cache get   # download prebuilt Mathlib
-lake build           # builds the library MyProject, the axiom audit, and the executable my_project
+lake build           # builds the library dRW_LZ, the axiom audit, and the executable my_project
 lake exe my_project  # prints a success message
 ```
 
-The default targets are the library `MyProject` (all modules matching `MyProject.+`) and the executable `my_project`.
+The default targets are the library `dRW_LZ` (all modules matching `dRW_LZ.+`) and the executable `my_project`.
 The lakefile passes `--threads=1` to Lean, so a full build of the project files takes a while.
 
 ## Development

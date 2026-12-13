@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying article."
+title: "Relative de Rham–Witt complexes in Lean 4"
+type: software
+authors:
+  - family-names: Ren
+    given-names: Fei
+version: v1.0.0
+date-released: 2026-12-12
+repository-code: "https://github.com/LeftExact/dRW_LZ"
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "A Lean formalization of the relative de Rham–Witt complex of Langer and Zink"
+  authors:
+    - family-names: Ren
+      given-names: Fei
+  year: 2026

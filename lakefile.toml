@@ -1,12 +1,12 @@
 name = "my_project"
 version = "0.1.0"
-defaultTargets = ["MyProject", "my_project"]
+defaultTargets = ["dRW_LZ", "my_project"]
 moreLeanArgs = ["--threads=1"]
 moreServerArgs = ["--threads=1", "--memory=8192"]
 
 [[lean_lib]]
-name = "MyProject"
-globs = ["MyProject.+"]
+name = "dRW_LZ"
+globs = ["dRW_LZ.+"]
 
 [[lean_exe]]
 name = "my_project"

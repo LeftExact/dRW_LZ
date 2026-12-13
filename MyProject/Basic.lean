@@ -1,2 +1,0 @@
--- This file is intentionally empty.
--- The project's Lean source lives in MyProject.dRW_LZ.
