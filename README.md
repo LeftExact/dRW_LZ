@@ -1,5 +1,8 @@
 # Relative de Rham–Witt complexes in Lean 4
 
+[![CI](https://github.com/LeftExact/dRW_LZ/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/LeftExact/dRW_LZ/actions/workflows/lean_action_ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133864.svg)](https://doi.org/10.5281/zenodo.25133864)
+
 The accompanying article, *A Lean formalization of the relative de Rham–Witt complex of Langer and Zink*, is in [`paper/`](paper/relative-drw-article.pdf).
 
 A Lean 4 formalization, built on Mathlib, of the **relative de Rham–Witt complex in the sense of Langer–Zink** and of its universal property (A. Langer and T. Zink, *De Rham–Witt cohomology for a proper and smooth morphism*, J. Inst. Math. Jussieu 3 (2004), §1).
